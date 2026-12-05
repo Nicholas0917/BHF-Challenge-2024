@@ -37,7 +37,7 @@ Use a Python GPU notebook environment with PyTorch, torchvision, timm, NumPy, pa
 
 1. Download the challenge files from Kaggle. Mount the image folders and `train_final.csv` or point the notebook at their local paths. To run ECG pretraining, mount the source image folders and labels referenced in the pretraining notebook.
 2. Prepare the training images for the selected experiment. The main fine-tuning notebooks read images processed with region-of-interest cropping and contrast enhancement (CLAHE). The resize-only ablation uses resized images. Update the `/kaggle/input/` paths and select the initialization weights specified by the notebook.
-3. Run the fine-tuning notebook and retain the `best_model_epoch.pth` checkpoint for each fold. In the matching test notebook, set `model_paths` to these checkpoints and configure the test-image paths. The test notebooks reference `ECGyolov8x.pt` for the detector setup. Run inference to write `submission.csv`.
+3. Run the fine-tuning notebook and retain the `best_model_epoch.pth` checkpoint for each fold. In the matching test notebook, set `model_paths` to these checkpoints and configure the test-image paths. The test notebooks initialize the YOLO detector from `ECGyolov8x.pt`. Some also load `sam2_t.pt` for SAM 2. Run inference to write `submission.csv`.
 
 ## Citation
 
